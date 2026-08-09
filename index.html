@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Long Ji Zi Char — Outram Road, Singapore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Staatliches&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --char: #2B2521;
+    --char-2: #3A322C;
+    --enamel: #F2EFE9;
+    --enamel-2: #E8E2D6;
+    --rim-red: #B5342A;
+    --chili: #E08424;
+    --scallion: #5C7A4E;
+    --soy: #4A3524;
+    --line: rgba(43,37,33,0.14);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--enamel);
+    color:var(--char);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Staatliches', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.015em;
+    line-height:1;
+    font-weight:400;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{ color:inherit; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 28px; }
+  img{ max-width:100%; display:block; }
+
+  /* ---------- texture: char-marked surface ---------- */
+  .charwall{
+    background-color:var(--char);
+    background-image:
+      radial-gradient(ellipse at 20% 30%, rgba(224,132,36,0.08), transparent 55%),
+      radial-gradient(ellipse at 80% 70%, rgba(181,52,42,0.10), transparent 55%);
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--char);
+    border-bottom:4px solid var(--rim-red);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; max-width:1120px; margin:0 auto;
+  }
+  .brand{
+    color:var(--enamel);
+    font-family:'Staatliches', sans-serif;
+    font-size:24px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand .dot{ width:9px; height:9px; border-radius:50%; background:var(--rim-red); }
+  nav ul{ list-style:none; display:none; gap:30px; }
+  @media(min-width:740px){ nav ul{ display:flex; } }
+  nav a{
+    color:var(--enamel-2); text-decoration:none;
+    font-size:13px; font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase; letter-spacing:0.06em;
+  }
+  nav a:hover, nav a:focus-visible{ color:var(--chili); }
+  .nav-call{
+    background:var(--rim-red); color:var(--enamel);
+    font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:13px;
+    padding:9px 16px; text-decoration:none; letter-spacing:0.03em;
+    display:none;
+  }
+  @media(min-width:740px){ .nav-call{ display:inline-block; } }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; color:var(--enamel);
+    padding:96px 0 76px; overflow:hidden;
+  }
+  .hero-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    letter-spacing:0.12em; text-transform:uppercase; color:var(--chili);
+    border:1px solid rgba(242,239,233,0.3); padding:6px 12px; margin-bottom:30px;
+  }
+  .hero h1{
+    font-size:clamp(46px,8vw,96px);
+    max-width:14ch;
+  }
+  .hero h1 .accent{ color:var(--rim-red); -webkit-text-stroke:1px var(--enamel); }
+  .hero p.lede{
+    margin-top:24px; max-width:50ch; font-size:18px; color:var(--enamel-2);
+  }
+  .hero-actions{ margin-top:38px; display:flex; flex-wrap:wrap; gap:14px; }
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:0.05em;
+    text-transform:uppercase; text-decoration:none; padding:14px 22px;
+    display:inline-block; border:2px solid transparent;
+    transition:transform .12s ease, background .15s ease, color .15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{ background:var(--rim-red); color:var(--enamel); font-weight:600; }
+  .btn-primary:hover{ background:#cf4132; }
+  .btn-ghost{ border-color:rgba(242,239,233,0.5); color:var(--enamel); }
+  .btn-ghost:hover{ border-color:var(--chili); color:var(--chili); }
+
+  .hero-strip{
+    margin-top:60px; display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:1px; background:rgba(242,239,233,0.16); border:1px solid rgba(242,239,233,0.16);
+  }
+  .hero-strip div{ background:var(--char-2); padding:16px 18px; }
+  .hero-strip .num{ font-family:'Staatliches', sans-serif; font-size:26px; color:var(--chili); display:block; }
+  .hero-strip .label{ font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.05em; text-transform:uppercase; color:var(--enamel-2); }
+
+  /* ---------- section shell ---------- */
+  section{ padding:84px 0; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--rim-red); margin-bottom:14px; display:block;
+  }
+  .section-head{ max-width:640px; margin-bottom:52px; }
+  .section-head h2{ font-size:clamp(32px,5vw,52px); }
+  .section-head p{ margin-top:16px; color:#5b514a; font-size:16px; max-width:54ch; }
+  .section-head.on-dark p{ color:var(--enamel-2); }
+  .section-head.on-dark h2{ color:var(--enamel); }
+
+  /* ---------- signature: enamel plate dish cards ---------- */
+  .plate-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:34px 28px;
+  }
+  .plate{
+    position:relative;
+    background:radial-gradient(circle at 50% 42%, var(--enamel) 0%, var(--enamel) 62%, var(--rim-red) 64%, var(--rim-red) 68%, var(--enamel-2) 70%);
+    border-radius:50%;
+    aspect-ratio:1/1;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:14% 12%;
+    box-shadow: 0 10px 24px rgba(43,37,33,0.18), inset 0 0 0 1px rgba(43,37,33,0.06);
+  }
+  .plate .no{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--rim-red);
+    letter-spacing:0.08em; margin-bottom:8px;
+  }
+  .plate h3{
+    font-size:19px; color:var(--char); text-transform:none; letter-spacing:0;
+    font-family:'Work Sans', sans-serif; font-weight:700; margin-bottom:8px;
+  }
+  .plate p{ font-size:13px; color:#5b514a; line-height:1.4; }
+
+  /* ---------- chit / ticket press strip ---------- */
+  .press{ background:var(--enamel-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .chit-row{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px;
+  }
+  .chit{
+    background:var(--enamel);
+    border:1px dashed var(--soy);
+    padding:24px 22px;
+    position:relative;
+  }
+  .chit::before{
+    content:"";
+    position:absolute; top:-1px; left:20px; right:20px; height:0;
+    border-top:2px dotted rgba(74,53,36,0.35);
+  }
+  .chit .mono-label{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--rim-red);
+  }
+  .chit p{ margin-top:12px; font-size:14.5px; color:#3d352f; }
+  .chit .src{ margin-top:16px; font-family:'IBM Plex Mono', monospace; font-size:11px; color:#8a7f74; text-transform:uppercase; letter-spacing:0.04em; }
+
+  /* ---------- info: hours / location ---------- */
+  .info-grid{ display:grid; grid-template-columns:1fr; border:1px solid var(--line); }
+  @media(min-width:760px){ .info-grid{ grid-template-columns:1fr 1fr; } }
+  .info-panel{ padding:40px 34px; }
+  .info-panel + .info-panel{ border-top:1px solid var(--line); }
+  @media(min-width:760px){ .info-panel + .info-panel{ border-top:none; border-left:1px solid var(--line); } }
+  .info-panel h3{ font-size:20px; margin-bottom:22px; text-transform:uppercase; }
+  .hours-row{
+    display:flex; justify-content:space-between; font-family:'IBM Plex Mono', monospace;
+    font-size:14px; padding:9px 0; border-bottom:1px dashed var(--line);
+  }
+  .hours-row:last-child{ border-bottom:none; }
+  .hours-row.closed{ color:var(--rim-red); font-weight:600; }
+  .addr p{ font-size:15px; color:#5b514a; margin-bottom:18px; }
+  .addr .mono{ font-size:13px; color:var(--char); display:block; margin-bottom:6px; }
+
+  /* ---------- reviews ---------- */
+  .review-strip{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
+  .review-card{ background:var(--char-2); border:1px solid rgba(242,239,233,0.1); padding:26px; }
+  .review-card .stars{ color:var(--chili); font-family:'IBM Plex Mono', monospace; letter-spacing:2px; font-size:14px; }
+  .review-card p{ margin-top:14px; font-size:14.5px; color:var(--enamel-2); }
+  .review-card .who{ margin-top:16px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:#9a9088; text-transform:uppercase; letter-spacing:0.04em; }
+
+  /* ---------- footer ---------- */
+  footer{ background:var(--soy); color:var(--enamel); padding:64px 0 32px; }
+  .foot-cta{ display:flex; flex-direction:column; gap:24px; padding-bottom:40px; border-bottom:1px solid rgba(242,239,233,0.16); margin-bottom:28px; }
+  @media(min-width:720px){ .foot-cta{ flex-direction:row; align-items:flex-end; justify-content:space-between; } }
+  .foot-cta h2{ font-size:clamp(28px,4vw,44px); max-width:16ch; }
+  .foot-meta{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--enamel-2); letter-spacing:0.03em; }
+  .foot-meta a{ color:var(--enamel-2); text-decoration:none; }
+  .foot-meta a:hover{ color:var(--chili); }
+
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--chili); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand"><span class="dot"></span>Long Ji Zi Char</div>
+    <ul>
+      <li><a href="#menu">Signature dishes</a></li>
+      <li><a href="#press">Press</a></li>
+      <li><a href="#visit">Hours &amp; location</a></li>
+    </ul>
+    <a class="nav-call" href="tel:+6597905682">Call 9790 5682</a>
+  </div>
+</header>
+
+<section class="hero charwall">
+  <div class="wrap">
+    <span class="hero-tag">Outram Road · Back-alley, air-conditioned, no reservations turned away lightly</span>
+    <h1>Wok hei that<br>outgrew a<br><span class="accent">hawker stall.</span></h1>
+    <p class="lede">Long Ji Zi Char started as a stall in Bukit Merah, moved to Tiong Bahru, and now packs out a shophouse on Outram Road every night of the week — for a crab bee hoon regulars still argue is the best in Singapore.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="tel:+6597905682">Book by phone</a>
+      <a class="btn btn-ghost" href="#menu">See signature dishes</a>
+    </div>
+    <div class="hero-strip">
+      <div><span class="num">253</span><span class="label">Outram Road</span></div>
+      <div><span class="num">5–10:30</span><span class="label">Nightly, 7 days</span></div>
+      <div><span class="num">BYO</span><span class="label">Wine, no corkage</span></div>
+      <div><span class="num">A/C</span><span class="label">Indoor + back alley seats</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What to order</span>
+      <h2>The dishes people drive across the island for</h2>
+      <p>The full zi char menu runs long, but regulars — and the odd Michelin-starred chef — tend to circle back to the same handful of plates.</p>
+    </div>
+    <div class="plate-grid">
+      <div class="plate">
+        <span class="no">Signature</span>
+        <h3>Crab Bee Hoon</h3>
+        <p>Rice vermicelli soaked in a rich, savoury crab broth — the dish the restaurant is named for.</p>
+      </div>
+      <div class="plate">
+        <span class="no">Guest favourite</span>
+        <h3>Har Cheong Gai</h3>
+        <p>Prawn-paste marinated chicken wings, fried crisp outside and juicy within.</p>
+      </div>
+      <div class="plate">
+        <span class="no">For the adventurous</span>
+        <h3>Sang Cheong</h3>
+        <p>Wok-fried pig fallopian tubes — a old-school Cantonese cut rarely seen on menus today.</p>
+      </div>
+      <div class="plate">
+        <span class="no">House claypot</span>
+        <h3>Claypot Lao Shu Fen</h3>
+        <p>"Mouse-tail" noodles, charred at the edges and served straight from a scorching-hot claypot.</p>
+      </div>
+      <div class="plate">
+        <span class="no">On the side</span>
+        <h3>Bitter Gourd Soup</h3>
+        <p>A cooling, herbal counterpoint to the wok-fired mains — order it early, it goes fast.</p>
+      </div>
+      <div class="plate">
+        <span class="no">For the table</span>
+        <h3>Black Pepper Venison</h3>
+        <p>Peppery, well-charred, and one of the first dishes to sell out on a busy night.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="press charwall" id="press">
+  <div class="wrap">
+    <div class="section-head on-dark">
+      <span class="eyebrow" style="color:var(--chili);">On the record</span>
+      <h2>Word of mouth, in writing</h2>
+    </div>
+    <div class="chit-row">
+      <div class="chit">
+        <span class="mono-label">Chef's pick</span>
+        <p>A Michelin-starred chef named Long Ji as a personal go-to, singling out the har cheong gai's balance and the crab bee hoon as dishes worth returning for again and again.</p>
+        <div class="src">Tatler Asia — Dining</div>
+      </div>
+      <div class="chit">
+        <span class="mono-label">Food writer</span>
+        <p>One reviewer described the back-alley seating as a genuinely rare, unpolished slice of old Singapore — plastic stools, close tables, and a broth worth the wait.</p>
+        <div class="src">The Ranting Panda</div>
+      </div>
+      <div class="chit">
+        <span class="mono-label">Diner favourite</span>
+        <p>Visitors often mention discovering the restaurant purely by chance while searching online for zi char nearby, then becoming regulars soon after.</p>
+        <div class="src">Tripadvisor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Hours &amp; location</span>
+      <h2>Find the back-alley entrance</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-panel">
+        <h3>Opening hours</h3>
+        <div class="hours-row"><span>Monday</span><span>5:00 PM – 10:30 PM</span></div>
+        <div class="hours-row"><span>Tuesday</span><span>5:00 PM – 10:30 PM</span></div>
+        <div class="hours-row"><span>Wednesday</span><span>5:00 PM – 10:30 PM</span></div>
+        <div class="hours-row"><span>Thursday</span><span>5:00 PM – 10:30 PM</span></div>
+        <div class="hours-row"><span>Friday</span><span>5:00 PM – 10:30 PM</span></div>
+        <div class="hours-row"><span>Saturday</span><span>5:00 PM – 10:30 PM</span></div>
+        <div class="hours-row"><span>Sunday</span><span>5:00 PM – 10:30 PM</span></div>
+      </div>
+      <div class="info-panel addr">
+        <h3>Address &amp; contact</h3>
+        <p>253 Outram Road<br>Singapore 169049</p>
+        <span class="mono">TEL +65 9790 5682</span>
+        <br><br>
+        <a class="btn btn-primary" href="https://maps.google.com/?q=253+Outram+Road+Singapore+169049" target="_blank" rel="noopener">Open in Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="charwall">
+  <div class="wrap">
+    <div class="section-head on-dark">
+      <span class="eyebrow" style="color:var(--chili);">From the tables</span>
+      <h2>What regulars keep coming back for</h2>
+    </div>
+    <div class="review-strip">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>Diners often note the restaurant's consistency — described as delivering impressive, reliably well-balanced zi char dishes visit after visit.</p>
+        <div class="who">Google review</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <p>Weekend visitors say the restaurant gets genuinely packed and boisterous, so staff are used to squeezing walk-ins onto whatever table opens up.</p>
+        <div class="who">Google review</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>Several reviewers single out the fried chicken's dark, sweet sauce as an unexpected standout alongside the more famous crab bee hoon.</p>
+        <div class="who">Google review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-cta">
+      <h2>Bring the whole table down tonight.</h2>
+      <a class="btn btn-primary" style="background:var(--rim-red);" href="tel:+6597905682">Call 9790 5682</a>
+    </div>
+    <div class="foot-meta">
+      <span>Long Ji Zi Char, 253 Outram Road, Singapore 169049</span>
+      <a href="https://maps.google.com/?q=253+Outram+Road+Singapore+169049" target="_blank" rel="noopener">Directions</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
